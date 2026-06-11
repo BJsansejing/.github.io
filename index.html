@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>北京三色鲸设计有限公司｜政府文旅数字化与可视化设计伙伴</title>
+<meta name="description" content="北京三色鲸设计有限公司，面向政府文旅、智慧政务、数据可视化、AI虚拟展厅与品牌官网提供高品质设计与数字化体验服务。" />
+<style>
+  :root{
+    --bg:#030712;
+    --bg2:#06101f;
+    --panel:#091321;
+    --panel2:#101d2f;
+    --text:#f7fbff;
+    --muted:#8fa2bb;
+    --muted2:#5d718d;
+    --line:rgba(160,190,230,.16);
+    --gold:#d7b46a;
+    --gold2:#f4df9a;
+    --cyan:#68d8ff;
+    --blue:#3d7cff;
+    --green:#75f0cc;
+    --radius:28px;
+    --shadow:0 30px 90px rgba(0,0,0,.48);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 8% 8%, rgba(49,100,255,.18), transparent 28vw),
+      radial-gradient(circle at 92% 4%, rgba(215,180,106,.14), transparent 30vw),
+      linear-gradient(180deg,#02050d 0%,#030712 44%,#02040a 100%);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:rgba(215,180,106,.34)}
+
+  .noise,.grid-bg,.aurora{position:fixed;inset:0;pointer-events:none;z-index:-2}
+  .noise{opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+  .grid-bg{z-index:-3;background-image:linear-gradient(rgba(110,150,210,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(110,150,210,.08) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 78%)}
+  .aurora{z-index:-4;filter:blur(48px);opacity:.78;background:radial-gradient(circle at 12% 25%,rgba(31,88,255,.42),transparent 30%),radial-gradient(circle at 80% 12%,rgba(216,181,105,.2),transparent 32%),radial-gradient(circle at 70% 75%,rgba(57,214,255,.16),transparent 28%);animation:floatAura 11s ease-in-out infinite alternate}
+  @keyframes floatAura{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.04)}}
+
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .section{padding:112px 0;position:relative}
+  .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .section-title{font-size:clamp(34px,5vw,66px);line-height:1.06;letter-spacing:-.055em;font-weight:780;max-width:920px}
+  .section-desc{color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.8;max-width:760px;margin-top:22px}
+  .gradient-text{background:linear-gradient(100deg,#fff 0%,#dce9ff 40%,#f6d883 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  nav{height:70px;position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(2,6,14,.64);backdrop-filter:blur(22px) saturate(160%)}
+  .nav-inner{width:min(1240px,calc(100% - 38px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.02em}
+  .brand-mark{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .brand-mark img{width:100%;height:100%;object-fit:contain}
+  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-top:1px}
+  .links{display:flex;gap:30px;color:rgba(238,246,255,.78);font-size:14px;align-items:center}
+  .links a{position:relative;transition:.25s color}.links a:hover{color:#fff}.links a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--gold);transition:.25s}.links a:hover:after{right:0}
+  .nav-cta,.btn{border:1px solid rgba(215,180,106,.46);background:linear-gradient(135deg,rgba(215,180,106,.23),rgba(61,124,255,.14));color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;box-shadow:0 14px 35px rgba(0,0,0,.25);position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .btn:before,.nav-cta:before{content:"";position:absolute;inset:-1px;transform:translateX(-115%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transition:.65s}
+  .btn:hover:before,.nav-cta:hover:before{transform:translateX(115%)}
+  .btn.secondary{border-color:rgba(140,190,255,.24);background:rgba(255,255,255,.055);color:#dfeaff}
+  .hamb{display:none;border:0;background:rgba(255,255,255,.06);color:#fff;border-radius:12px;width:42px;height:42px;font-size:20px}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:118px 0 74px;position:relative;overflow:hidden}
+  #starfield{position:absolute;inset:0;width:100%;height:100%;opacity:.72;z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  .hero-kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(215,180,106,.34);background:rgba(215,180,106,.09);color:#f5d98e;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .badge.blue{border-color:rgba(104,216,255,.28);background:rgba(104,216,255,.08);color:#a5edff}
+  .hero h1{font-size:clamp(46px,7.2vw,96px);line-height:.98;letter-spacing:-.07em;font-weight:820;margin:0 0 26px;text-wrap:balance}
+  .hero p{font-size:clamp(17px,2.2vw,22px);line-height:1.78;color:#b5c6dc;max-width:680px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:680px}
+  .meta-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border-radius:22px;padding:18px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .meta-card strong{font-size:28px;line-height:1;background:linear-gradient(100deg,#fff,#f1d484);-webkit-background-clip:text;background-clip:text;color:transparent}.meta-card span{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+  .hero-visual{position:relative;min-height:590px;perspective:1400px}
+  .orbit{position:absolute;inset:3% 0 0 2%;border:1px solid rgba(104,216,255,.18);border-radius:50%;transform:rotateX(66deg) rotateZ(-18deg);filter:drop-shadow(0 0 18px rgba(104,216,255,.2));animation:orbit 15s linear infinite}.orbit:nth-child(2){inset:15% 9% 12% 10%;border-color:rgba(215,180,106,.2);animation-duration:22s;animation-direction:reverse}@keyframes orbit{to{transform:rotateX(66deg) rotateZ(342deg)}}
+  .hero-device{position:absolute;right:0;top:46px;width:min(92%,620px);border-radius:34px;padding:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow);transform:rotateY(-14deg) rotateX(7deg) rotateZ(1deg);transform-style:preserve-3d;transition:.35s ease}
+  .hero-device:hover{transform:rotateY(-8deg) rotateX(4deg) rotateZ(0deg) translateY(-6px)}
+  .device-top{height:42px;border-radius:22px 22px 10px 10px;background:rgba(1,8,19,.72);display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .traffic{display:flex;gap:8px}.traffic i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.traffic i:nth-child(1){background:#ff8d7a}.traffic i:nth-child(2){background:#f4d46a}.traffic i:nth-child(3){background:#6fe4b7}
+  .device-label{font-size:12px;color:#91a7c2;letter-spacing:.1em;text-transform:uppercase}
+  .screen{position:relative;overflow:hidden;border-radius:0 0 24px 24px;background:#07101e;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.08)}
+  .screen img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.93;filter:saturate(1.06) contrast(1.03)}
+  .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,0) 54%,rgba(4,7,14,.86)),radial-gradient(circle at 20% 0,rgba(104,216,255,.25),transparent 40%)}
+  .screen-copy{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}.screen-copy b{display:block;font-size:20px}.screen-copy span{display:block;color:#acc0d9;margin-top:6px;font-size:13px;line-height:1.6}
+  .float-card{position:absolute;z-index:3;border:1px solid rgba(255,255,255,.14);background:rgba(6,17,33,.78);backdrop-filter:blur(18px);border-radius:22px;padding:17px;box-shadow:0 25px 60px rgba(0,0,0,.34)}
+  .float-card.a{left:5px;bottom:120px;width:216px}.float-card.b{right:20px;bottom:42px;width:210px}.float-card h4{font-size:13px;color:#fff}.float-card p{font-size:12px;color:#91a7c2;line-height:1.6;margin-top:6px}.spark{width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,rgba(104,216,255,.26),rgba(215,180,106,.2));display:grid;place-items:center;margin-bottom:12px;color:#f5d98e}
+
+  .trusted-strip{border-block:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);overflow:hidden}.marquee{display:flex;width:max-content;animation:marquee 28s linear infinite}.marquee span{padding:18px 34px;color:#93a8c3;font-size:14px;white-space:nowrap}.marquee b{color:#f1d484}@keyframes marquee{to{transform:translateX(-50%)}}
+
+  .dark-panel{background:linear-gradient(180deg,rgba(7,15,28,.78),rgba(3,7,18,.62));border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+  .intro-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:54px;align-items:start}
+  .big-quote{font-size:clamp(30px,4.2vw,56px);line-height:1.12;letter-spacing:-.055em;font-weight:800;position:sticky;top:110px}.big-quote .dim{color:#52657e}
+  .intro-copy{display:grid;gap:18px}.glass-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border-radius:var(--radius);padding:28px;box-shadow:0 18px 48px rgba(0,0,0,.22);position:relative;overflow:hidden}
+  .glass-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(104,216,255,.18),transparent 34%);opacity:0;transition:.25s}.glass-card:hover:before{opacity:1}.glass-card>*{position:relative;z-index:1}
+  .glass-card h3{font-size:22px;margin-bottom:10px}.glass-card p{color:#aebfd5;line-height:1.86}.card-icon{width:44px;height:44px;border-radius:16px;background:rgba(215,180,106,.1);border:1px solid rgba(215,180,106,.22);display:grid;place-items:center;margin-bottom:16px;color:#f0d27b}
+  .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}.cap{min-height:230px}.cap .num{color:#536983;font-size:13px;font-weight:800;margin-bottom:42px}.cap h3{font-size:22px;letter-spacing:-.02em}.cap p{margin-top:14px;color:#95a8c0;line-height:1.7;font-size:14px}
+
+  .projects-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.filter{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#b8cae2;border-radius:999px;padding:10px 14px;font-size:13px;cursor:pointer;transition:.25s}.filter:hover,.filter.active{color:#08101f;background:linear-gradient(135deg,var(--gold2),var(--cyan));border-color:transparent}
+  .feature-project{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;margin-bottom:24px}.feature-media{border-radius:34px;overflow:hidden;border:1px solid var(--line);background:#06101e;box-shadow:var(--shadow);min-height:450px;position:relative}.feature-media img{width:100%;height:100%;object-fit:cover;object-position:top center}.feature-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,6,14,.75))}.feature-info{border-radius:34px;padding:34px;background:linear-gradient(180deg,rgba(11,24,42,.96),rgba(7,14,26,.9));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}.feature-info .tagline{color:#f0d27b;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.feature-info h3{font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.08;margin:18px 0}.feature-info p{color:#aebfd5;line-height:1.85}.points{display:flex;flex-direction:column;gap:12px;margin-top:28px}.points li{list-style:none;display:flex;gap:10px;color:#dfeaff;font-size:14px}.points li:before{content:"✓";color:#75f0cc}.thumb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}.thumb{height:76px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);opacity:.55;cursor:pointer;transition:.25s}.thumb.active,.thumb:hover{opacity:1;border-color:rgba(215,180,106,.6);transform:translateY(-2px)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.032));border-radius:26px;overflow:hidden;cursor:pointer;transition:.3s transform,.3s border-color,.3s background;position:relative}.project-card:hover{transform:translateY(-8px);border-color:rgba(215,180,106,.46);background:rgba(255,255,255,.08)}.project-img{height:210px;overflow:hidden;background:#071321}.project-img img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:.55s}.project-card:hover .project-img img{transform:scale(1.045)}.project-body{padding:22px}.project-body .type{color:#f0d27b;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.project-body h3{font-size:20px;margin:9px 0 11px;letter-spacing:-.02em}.project-body p{color:#98abc2;line-height:1.68;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.open-more{margin-top:18px;color:#a5edff;font-size:13px;font-weight:700}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;counter-reset:step}.step{counter-increment:step;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:26px;padding:26px;min-height:260px;position:relative;overflow:hidden}.step:before{content:"0" counter(step);position:absolute;right:20px;top:12px;font-size:64px;letter-spacing:-.06em;font-weight:850;color:rgba(255,255,255,.045)}.step h3{font-size:22px;margin-top:74px}.step p{margin-top:14px;color:#94a9c2;line-height:1.72;font-size:14px}.step-line{height:2px;background:linear-gradient(90deg,var(--gold),transparent);width:54px;position:absolute;top:70px;left:26px}
+  .clients-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}.client-pills{display:flex;flex-wrap:wrap;gap:12px}.client-pill{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);color:#c4d3e6;border-radius:999px;padding:12px 16px;font-size:14px}.gov-list{border-radius:34px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));padding:30px}.gov-list h3{font-size:24px;margin-bottom:16px}.gov-list ul{display:grid;gap:12px}.gov-list li{list-style:none;color:#aebfd5;line-height:1.55;display:flex;gap:10px}.gov-list li:before{content:"◆";color:#f0d27b;font-size:10px;margin-top:4px}
+  .cta{padding:120px 0 80px}.cta-box{position:relative;overflow:hidden;border-radius:42px;border:1px solid rgba(215,180,106,.28);background:radial-gradient(circle at 20% 5%,rgba(215,180,106,.18),transparent 30%),radial-gradient(circle at 80% 10%,rgba(104,216,255,.16),transparent 30%),linear-gradient(135deg,rgba(13,27,48,.98),rgba(4,8,17,.96));padding:70px;text-align:center;box-shadow:var(--shadow)}.cta-box h2{font-size:clamp(36px,5.4vw,72px);line-height:1.05;letter-spacing:-.06em}.cta-box p{max-width:660px;color:#aebfd5;line-height:1.8;margin:22px auto 0;font-size:18px}.cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0 46px;color:#72849b;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:24px}
+
+  .modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(1,4,10,.82);backdrop-filter:blur(20px)}.modal.open{display:flex}.modal-card{width:min(1180px,100%);max-height:92vh;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:#050b16;box-shadow:0 40px 120px rgba(0,0,0,.72);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}.modal-head .tag{color:#f0d27b;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.modal-head h3{font-size:22px;margin-top:4px}.modal-close{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}.modal-main{min-height:0;display:grid;place-items:center;padding:20px 76px;position:relative}.modal-main img{max-width:100%;max-height:65vh;object-fit:contain;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}.modal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}.modal-arrow:hover{background:rgba(255,255,255,.18)}.modal-arrow.prev{left:18px}.modal-arrow.next{right:18px}.modal-foot{padding:14px 22px 22px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08)}.modal-thumb{width:88px;height:58px;border-radius:10px;border:1px solid rgba(255,255,255,.12);overflow:hidden;opacity:.45;cursor:pointer}.modal-thumb.active{opacity:1;border-color:rgba(215,180,106,.7)}.modal-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s ease}.reveal.show{opacity:1;transform:translateY(0)}
+
+  @media (max-width:1020px){.hero-grid,.intro-grid,.feature-project,.clients-grid{grid-template-columns:1fr}.hero-visual{min-height:520px}.hero-device{left:50%;right:auto;transform:translateX(-50%) rotateY(-8deg) rotateX(4deg);width:min(100%,620px)}.float-card.a{left:0}.cap-grid,.flow{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.big-quote{position:relative;top:0}.projects-head{align-items:start;flex-direction:column}.filters{justify-content:flex-start}}
+  @media (max-width:760px){.wrap{width:min(100% - 32px,1180px)}nav{height:64px}.links,.nav-cta{display:none}.hamb{display:block}.mobile-open .links{position:fixed;display:flex;left:16px;right:16px;top:74px;flex-direction:column;padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(3,8,18,.96);backdrop-filter:blur(20px)}.hero{padding-top:108px}.hero-grid{gap:30px}.hero-meta{grid-template-columns:1fr}.hero-visual{min-height:430px}.hero-device{top:30px}.float-card{display:none}.cap-grid,.flow,.project-grid{grid-template-columns:1fr}.section{padding:84px 0}.feature-media{min-height:260px}.feature-info{padding:26px}.thumb-row{grid-template-columns:repeat(3,1fr)}.clients-grid{gap:18px}.cta-box{padding:44px 24px;border-radius:30px}.modal-main{padding:16px 52px}.modal-main img{max-height:58vh}.project-img{height:190px}.marquee span{padding:15px 24px}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grid-bg"></div><div class="noise"></div>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="三色鲸设计首页"><span class="brand-mark"><img src="images/logo.png" alt="三色鲸设计 Logo"></span><span>三色鲸设计<small>Digital Design Partner</small></span></a>
+    <div class="links" id="navLinks"><a href="#about">公司介绍</a><a href="#capability">核心能力</a><a href="#projects">项目案例</a><a href="#clients">合作背书</a><a href="#contact">联系我们</a></div>
+    <button class="hamb" id="hamb" aria-label="打开导航">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="starfield"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker"><span class="badge">政府文旅数字化</span><span class="badge blue">数据可视化 / AI 展厅 / 品牌官网</span></div>
+      <h1>让城市文化，<br><span class="gradient-text">被看见、被理解、被传播。</span></h1>
+      <p>北京三色鲸设计有限公司，为政府文旅、智慧政务与创新型企业提供从策略、视觉、交互到前端落地的数字化体验设计服务。我们擅长把复杂业务转化为清晰、有品质、有说服力的数字界面。</p>
+      <div class="hero-actions"><a class="btn" href="#projects">查看代表项目 →</a><a class="btn secondary" href="#capability">了解服务能力</a></div>
+      <div class="hero-meta">
+        <div class="meta-card"><strong data-count="10">0</strong><span>年以上核心设计经验</span></div>
+        <div class="meta-card"><strong data-count="20">0</strong><span>+ 政府与企业客户</span></div>
+        <div class="meta-card"><strong data-count="9">0</strong><span>类数字化项目样本</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit"></div><div class="orbit"></div>
+      <div class="hero-device" id="heroDevice">
+        <div class="device-top"><div class="traffic"><i></i><i></i><i></i></div><div class="device-label">Culture Intelligence System</div></div>
+        <div class="screen"><img src="images/p9-2.png" alt="文旅数字化展示"><div class="screen-copy"><b>沉浸式文旅数字化体验</b><span>数字展厅、数据大屏、AI 数字人和政府汇报界面的统一视觉表达。</span></div></div>
+      </div>
+      <div class="float-card a"><div class="spark">✦</div><h4>面向政府汇报</h4><p>强调可信、清晰、专业的视觉层级，适合文旅项目立项、提案与成果展示。</p></div>
+      <div class="float-card b"><div class="spark">◎</div><h4>从设计到落地</h4><p>覆盖信息架构、交互体验、视觉系统与前端页面交付。</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="trusted-strip"><div class="marquee"><span><b>政府文旅</b> 数字化展示</span><span><b>智慧政务</b> 数据应用平台</span><span><b>AI 数字人</b> 虚拟展厅</span><span><b>数据可视化</b> 指挥大屏</span><span><b>品牌官网</b> 企业数字门户</span><span><b>智能硬件</b> 产品体验</span><span><b>政府文旅</b> 数字化展示</span><span><b>智慧政务</b> 数据应用平台</span><span><b>AI 数字人</b> 虚拟展厅</span><span><b>数据可视化</b> 指挥大屏</span><span><b>品牌官网</b> 企业数字门户</span><span><b>智能硬件</b> 产品体验</span></div></div>
+
+<section class="section dark-panel" id="about">
+  <div class="wrap intro-grid">
+    <div class="big-quote reveal">真正厉害的数字化，<br><span class="dim">不是堆技术，</span><br>而是让复杂系统变得清楚、有序、可信。</div>
+    <div class="intro-copy">
+      <div class="glass-card reveal"><div class="card-icon">01</div><h3>关于三色鲸</h3><p>团队核心成员来自湖南大学设计学院、中央美术学院，深耕设计行业十余年。业务覆盖网站设计开发、品牌设计、ToB 软件工程与 ToC 硬件产品设计。核心成员曾任职于商汤科技、邦辰信息、明途科技等知名企业，并与各级政府文旅项目保持长期深度合作。</p></div>
+      <div class="glass-card reveal"><div class="card-icon">02</div><h3>我们适合什么项目？</h3><p>适合需要“看起来专业、讲得清楚、打动甲方/领导”的数字化项目：政府文旅汇报页面、智慧城市/智慧园区大屏、政务业务平台、AI 虚拟展厅、企业官网以及创新产品 Demo。</p></div>
+      <div class="glass-card reveal"><div class="card-icon">03</div><h3>我们的优势</h3><p>不是只做漂亮页面，而是从业务目标出发，整理信息层级、构建视觉系统、设计关键交互，并把最终页面落到可演示、可传播、可持续扩展的形态。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="capability">
+  <div class="wrap">
+    <div class="eyebrow reveal">Capability Matrix</div>
+    <h2 class="section-title reveal">为政府文旅项目，提供从展示到管理的数字体验能力。</h2>
+    <p class="section-desc reveal">围绕文旅项目常见的“汇报、展示、运营、传播”四类需求，我们提供适合政府场景的设计解决方案。</p>
+    <div class="cap-grid">
+      <div class="glass-card cap reveal"><div class="num">01</div><h3>文旅数字化展示</h3><p>城市形象、文化资源、旅游线路、项目成果的可视化包装，适合汇报、招商、展厅与线上传播。</p></div>
+      <div class="glass-card cap reveal"><div class="num">02</div><h3>数据可视化大屏</h3><p>将复杂指标、空间数据、实时态势转化为清晰可读的指挥大屏与运营驾驶舱。</p></div>
+      <div class="glass-card cap reveal"><div class="num">03</div><h3>AI 数字人与虚拟展厅</h3><p>通过数字人、虚拟空间、内容叙事与互动导览，提升文旅项目的沉浸感和传播记忆点。</p></div>
+      <div class="glass-card cap reveal"><div class="num">04</div><h3>官网与系统落地</h3><p>从品牌官网、专题页到业务系统前端，兼顾视觉品质、交互体验与真实交付效率。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-panel" id="projects">
+  <div class="wrap">
+    <div class="projects-head">
+      <div><div class="eyebrow reveal">Selected Works</div><h2 class="section-title reveal">代表项目展示</h2><p class="section-desc reveal">覆盖政府文旅、智慧政务、数据可视化、AI 创新、智能硬件与企业官网等多类项目。</p></div>
+      <div class="filters reveal" id="filters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="culture">政府文旅</button><button class="filter" data-filter="gov">智慧政务</button><button class="filter" data-filter="data">数据可视化</button><button class="filter" data-filter="ai">AI 创新</button><button class="filter" data-filter="brand">品牌官网</button></div>
+    </div>
+    <div class="feature-project reveal">
+      <div class="feature-media"><img id="featureImg" src="" alt="精选项目"></div>
+      <div class="feature-info"><div><div class="tagline" id="featureTag"></div><h3 id="featureTitle"></h3><p id="featureDesc"></p><ul class="points" id="featurePoints"></ul></div><div><div class="thumb-row" id="featureThumbs"></div><button class="btn" id="openFeature" style="margin-top:22px;width:100%">打开项目图集 →</button></div></div>
+    </div>
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="eyebrow reveal">Project Method</div>
+    <h2 class="section-title reveal">让项目从“想法”变成“可演示的成果”。</h2>
+    <p class="section-desc reveal">面对政府文旅类项目，我们会优先帮助客户梳理表达逻辑，让领导、合作方和公众都能快速理解项目价值。</p>
+    <div class="flow">
+      <div class="step reveal"><div class="step-line"></div><h3>需求澄清</h3><p>拆解项目背景、使用场景、汇报对象与核心诉求，确定页面要解决的问题。</p></div>
+      <div class="step reveal"><div class="step-line"></div><h3>信息架构</h3><p>把复杂内容重新组织成清晰模块，让项目亮点有主次、有逻辑、有节奏。</p></div>
+      <div class="step reveal"><div class="step-line"></div><h3>视觉与交互</h3><p>建立适合政府文旅的深色科技感视觉，并加入数据动效、卡片交互与沉浸展示。</p></div>
+      <div class="step reveal"><div class="step-line"></div><h3>页面交付</h3><p>输出可直接打开演示的 HTML 页面，也可继续扩展为官网、专题页或系统前端。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-panel" id="clients">
+  <div class="wrap clients-grid">
+    <div>
+      <div class="eyebrow reveal">Partners</div>
+      <h2 class="section-title reveal">值得信赖的合作伙伴</h2>
+      <p class="section-desc reveal">服务众多企业客户，并参与多类政府数字化、文旅、融媒、广电与应急管理项目。</p>
+      <div class="client-pills reveal" style="margin-top:34px"><span class="client-pill">上海正测通科技</span><span class="client-pill">曼禾星羽体育文化</span><span class="client-pill">成都猎鼎科技</span><span class="client-pill">智穹云起科技</span><span class="client-pill">The Perrfect One 宠物文化</span><span class="client-pill">商汤科技</span><span class="client-pill">邦辰信息</span><span class="client-pill">明途科技</span></div>
+    </div>
+    <div class="gov-list reveal"><h3>政府合作项目经验</h3><ul><li>四川省广元市朝天区文化旅游和体育局相关项目</li><li>三台县智慧广电乡村工程综合服务平台</li><li>绵阳智慧广电综合管理平台</li><li>成都双流区智慧融媒综合平台</li><li>四川省智慧政工数据应用服务平台</li><li>湖北省智慧线索督办可视化系统</li><li>江油市自然灾害综合监测预警平台</li></ul></div>
+  </div>
+</section>
+
+<section class="cta" id="contact"><div class="wrap"><div class="cta-box reveal"><h2>让文旅项目，<br><span class="gradient-text">拥有更强的数字表达力。</span></h2><p>如果你需要一个能够面向政府、合作方或投资方展示实力的公司介绍页 / 项目汇报页 / 文旅专题页，我们可以从内容梳理、视觉包装到页面落地一起完成。</p><div class="cta-actions"><a class="btn secondary" href="#projects">继续查看案例</a></div></div></div></section>
+
+<footer><div class="wrap footer-inner"><div>Copyright © 2026 北京三色鲸设计有限公司. 保留所有权利。</div><div class="footer-links"><a href="#about">公司介绍</a><a href="#projects">项目案例</a><a href="#contact">联系我们</a></div></div></footer>
+
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><div><div class="tag" id="modalTag"></div><h3 id="modalTitle"></h3></div><button class="modal-close" id="modalClose">×</button></div><div class="modal-main"><button class="modal-arrow prev" id="modalPrev">‹</button><img id="modalImg" src="" alt="项目大图"><button class="modal-arrow next" id="modalNext">›</button></div><div class="modal-foot" id="modalThumbs"></div></div></div>
+
+<script>
+const PROJECTS = [{"id": "p1", "title": "北京中科院气象可视化系统", "tag": "数据可视化 · 科研级大屏", "category": "data", "type": "数据可视化", "client": "中国科学院 / 气象数据场景", "cover": "p1-1.png", "gallery": ["p1-1.png", "p1-2.png", "p1-3.png", "p1-4.png", "p1-5.png"], "desc": "面向复杂气象数据的可视化表达，将多源数据、态势分析与空间信息整合为直观、可研判的数字界面。", "points": ["复杂数据图形化表达", "空间态势与指标联动", "适配大屏汇报场景"], "coverData": "images/p1-1.png", "galleryData": [{"name": "p1-1.png", "src": "images/p1-1.png"}, {"name": "p1-2.png", "src": "images/p1-2.png"}, {"name": "p1-3.png", "src": "images/p1-3.png"}, {"name": "p1-4.png", "src": "images/p1-4.png"}, {"name": "p1-5.png", "src": "images/p1-5.png"}]}, {"id": "p3", "title": "智慧政工数据应用服务平台", "tag": "智慧政务 · 业务中台", "category": "gov", "type": "智慧政务", "client": "公安政工业务场景", "cover": "p3-1.png", "gallery": ["p3-1.png", "p3-2.png", "p3-3.png", "p3-4.png"], "desc": "围绕队伍建设、人事管理、公文管理等高频政务业务，构建清晰、高效、可持续扩展的数据应用平台。", "points": ["业务流程重构", "多角色权限与信息架构", "政务系统体验升级"], "coverData": "images/p3-1.png", "galleryData": [{"name": "p3-1.png", "src": "images/p3-1.png"}, {"name": "p3-2.png", "src": "images/p3-2.png"}, {"name": "p3-3.png", "src": "images/p3-3.png"}, {"name": "p3-4.png", "src": "images/p3-4.png"}]}, {"id": "p2", "title": "广元文旅项目", "tag": "文旅数字化 · 城市展示", "category": "culture", "type": "文旅数字化", "client": "广元文旅相关项目", "cover": "p2-1.png", "gallery": ["p2-1.png"], "desc": "以文化资源、旅游场景与城市形象为核心，打造兼具传播力与管理价值的文旅数字化展示方案。", "points": ["城市文旅形象表达", "数字大屏与多端展示", "政府汇报视觉体系"], "coverData": "images/p2-1.png", "galleryData": [{"name": "p2-1.png", "src": "images/p2-1.png"}]}, {"id": "p9", "title": "AI 数字人 / 虚拟展厅", "tag": "AI 创新 · 沉浸式体验", "category": "ai", "type": "AI创新", "client": "数字展厅 / 虚拟体验场景", "cover": "p9-1.png", "gallery": ["p9-1.png", "p9-2.png", "p9-3.png"], "desc": "融合 AI 数字人、虚拟空间与交互叙事能力，让品牌、城市与展馆内容以更沉浸的方式被理解。", "points": ["虚拟展厅视觉设计", "AI 数字人场景融合", "沉浸式内容叙事"], "coverData": "images/p9-1.png", "galleryData": [{"name": "p9-1.png", "src": "images/p9-1.png"}, {"name": "p9-2.png", "src": "images/p9-2.png"}, {"name": "p9-3.png", "src": "images/p9-3.png"}]}, {"id": "p8", "title": "沅陵园区可视化管理平台", "tag": "智慧园区 · 运营管理", "category": "data", "type": "智慧园区", "client": "园区运营管理场景", "cover": "p8-1.png", "gallery": ["p8-1.png"], "desc": "围绕园区运营、空间资产与管理数据，构建一屏统揽的运营可视化平台。", "points": ["园区数据驾驶舱", "运营指标可视化", "管理决策辅助"], "coverData": "images/p8-1.png", "galleryData": [{"name": "p8-1.png", "src": "images/p8-1.png"}]}, {"id": "p7", "title": "湖北省智慧线索督办可视化系统", "tag": "省级平台 · 线索督办", "category": "gov", "type": "数据可视化", "client": "湖北省级业务场景", "cover": "p7-1.png", "gallery": ["p7-1.png"], "desc": "面向线索督办、任务流转与研判分析的可视化系统，以清晰界面支撑复杂业务闭环。", "points": ["省级业务流程展示", "督办态势可视化", "任务闭环管理"], "coverData": "images/p7-1.png", "galleryData": [{"name": "p7-1.png", "src": "images/p7-1.png"}]}, {"id": "p4", "title": "智能下棋机器人", "tag": "智能硬件 · ToC 产品", "category": "hardware", "type": "智能硬件", "client": "AI 对弈硬件产品", "cover": "p4-1.png", "gallery": ["p4-1.png", "p4-2.png", "p4-3.png", "p4-4.png", "p4-5.png"], "desc": "从产品形态、交互体验到视觉系统，为 AI 智能硬件产品建立完整且亲和的用户体验。", "points": ["硬件产品体验设计", "APP / 终端交互设计", "消费级视觉表达"], "coverData": "images/p4-1.png", "galleryData": [{"name": "p4-1.png", "src": "images/p4-1.png"}, {"name": "p4-2.png", "src": "images/p4-2.png"}, {"name": "p4-3.png", "src": "images/p4-3.png"}, {"name": "p4-4.png", "src": "images/p4-4.png"}, {"name": "p4-5.png", "src": "images/p4-5.png"}]}, {"id": "p5", "title": "iStoreai 企业官网", "tag": "品牌官网 · AI 企业", "category": "brand", "type": "品牌官网", "client": "AI 企业品牌官网", "cover": "p5-1.png", "gallery": ["p5-1.png", "p5-2.png", "p5-3.png"], "desc": "面向国际化品牌传播的官网设计，用清晰结构与视觉语言传达企业价值和技术能力。", "points": ["品牌信息架构", "官网视觉系统", "多端适配设计"], "coverData": "images/p5-1.png", "galleryData": [{"name": "p5-1.png", "src": "images/p5-1.png"}, {"name": "p5-2.png", "src": "images/p5-2.png"}, {"name": "p5-3.png", "src": "images/p5-3.png"}]}, {"id": "p6", "title": "邦辰信息企业官网", "tag": "品牌官网 · 企业门户", "category": "brand", "type": "品牌官网", "client": "企业数字门户", "cover": "p6-1.png", "gallery": ["p6-1.png"], "desc": "围绕企业业务、技术能力与服务价值，构建清晰可信的品牌官网展示体系。", "points": ["企业形象升级", "服务价值表达", "官网结构优化"], "coverData": "images/p6-1.png", "galleryData": [{"name": "p6-1.png", "src": "images/p6-1.png"}]}];
+const logoData = "images/logo.png";
+let currentFeature = PROJECTS[0];
+let modalState = {project: PROJECTS[0], idx: 0};
+
+function $(s,root=document){return root.querySelector(s)}
+function $$(s,root=document){return [...root.querySelectorAll(s)]}
+
+// mobile nav
+$('#hamb').addEventListener('click',()=>document.body.classList.toggle('mobile-open'));
+$$('.links a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mobile-open')));
+
+// Canvas starfield
+(function(){
+  const c=$('#starfield'), ctx=c.getContext('2d'); let w,h,dpr,stars=[]; const mouse={x:.5,y:.5};
+  function resize(){dpr=Math.min(devicePixelRatio||1,2); w=c.width=innerWidth*dpr; h=c.height=c.offsetHeight*dpr; c.style.width='100%'; c.style.height='100%'; stars=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*1+0.25,r:Math.random()*1.7+.35}))}
+  addEventListener('resize',resize); addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth;mouse.y=e.clientY/innerHeight}); resize();
+  function tick(t){ctx.clearRect(0,0,w,h); const gx=w*(.18+mouse.x*.08), gy=h*(.25+mouse.y*.08); let grad=ctx.createRadialGradient(gx,gy,0,gx,gy,w*.6); grad.addColorStop(0,'rgba(96,170,255,.18)'); grad.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=grad; ctx.fillRect(0,0,w,h); stars.forEach((s,i)=>{s.y += s.z*.18*dpr; if(s.y>h){s.y=0;s.x=Math.random()*w} const a=.35+.35*Math.sin(t*.001+i); ctx.beginPath();ctx.arc(s.x+(mouse.x-.5)*s.z*28,s.y+(mouse.y-.5)*s.z*18,s.r*dpr,0,Math.PI*2);ctx.fillStyle=`rgba(180,220,255,${a})`;ctx.fill(); if(i%7===0){ctx.strokeStyle='rgba(104,216,255,.05)';ctx.beginPath();ctx.moveTo(s.x,s.y);const n=stars[(i+5)%stars.length];ctx.lineTo(n.x,n.y);ctx.stroke();}}); requestAnimationFrame(tick)} requestAnimationFrame(tick);
+})();
+
+// Hero visual tilt
+(function(){ const el=$('#heroDevice'); if(!el) return; window.addEventListener('pointermove',e=>{ if(innerWidth<900) return; const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5); el.style.transform=`rotateY(${-14+x*5}deg) rotateX(${7-y*4}deg) rotateZ(1deg)`; }); })();
+
+// Reveal
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.12}); $$('.reveal').forEach(el=>io.observe(el));
+
+// Counter
+let counted=false; const counterIO=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!counted){counted=true; $$('[data-count]').forEach(el=>{const max=+el.dataset.count; let n=0; const timer=setInterval(()=>{n += Math.max(1, Math.ceil(max/28)); if(n>=max){n=max;clearInterval(timer)} el.textContent=n + (max===9?'':' +').replace('  ',' ');},36)})}}, {threshold:.4}); counterIO.observe($('.hero-meta'));
+
+// Card spotlight
+function addSpotlight(){ $$('.glass-card, .project-card').forEach(card=>{ card.addEventListener('pointermove',e=>{ const r=card.getBoundingClientRect(); card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%'); card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%'); }); }); }
+
+// Projects render
+function renderFeature(project){
+  currentFeature=project; $('#featureImg').src=project.coverData; $('#featureTag').textContent=project.tag; $('#featureTitle').textContent=project.title; $('#featureDesc').textContent=project.desc; $('#featurePoints').innerHTML=project.points.map(p=>`<li>${p}</li>`).join('');
+  $('#featureThumbs').innerHTML=project.galleryData.slice(0,4).map((g,i)=>`<div class="thumb ${i===0?'active':''}" data-i="${i}"><img src="${g.src}" alt="${project.title} 缩略图 ${i+1}"></div>`).join('');
+  $$('#featureThumbs .thumb').forEach(t=>t.addEventListener('click',()=>{ $$('#featureThumbs .thumb').forEach(x=>x.classList.remove('active')); t.classList.add('active'); $('#featureImg').src=project.galleryData[+t.dataset.i].src; }));
+}
+function renderCards(filter='all'){
+  const items=PROJECTS.filter(p=>filter==='all'||p.category===filter);
+  $('#projectGrid').innerHTML=items.map((p,i)=>`<article class="project-card reveal show" data-id="${p.id}" style="transition-delay:${i*35}ms"><div class="project-img"><img src="${p.coverData}" alt="${p.title}"></div><div class="project-body"><div class="type">${p.type}</div><h3>${p.title}</h3><p>${p.desc}</p><div class="open-more">查看 ${p.galleryData.length} 张设计图 →</div></div></article>`).join('');
+  $$('#projectGrid .project-card').forEach(card=>card.addEventListener('click',()=>{ const p=PROJECTS.find(x=>x.id===card.dataset.id); renderFeature(p); openModal(p,0); })); addSpotlight();
+}
+$('#filters').addEventListener('click',e=>{if(!e.target.matches('.filter')) return; $$('#filters .filter').forEach(b=>b.classList.remove('active')); e.target.classList.add('active'); renderCards(e.target.dataset.filter);});
+$('#openFeature').addEventListener('click',()=>openModal(currentFeature,0));
+renderFeature(PROJECTS[2]); renderCards();
+
+// Modal
+function openModal(project,idx=0){ modalState={project,idx}; $('#modal').classList.add('open'); document.body.style.overflow='hidden'; renderModal(); }
+function closeModal(){ $('#modal').classList.remove('open'); document.body.style.overflow=''; }
+function renderModal(){ const {project,idx}=modalState; $('#modalTag').textContent=project.tag; $('#modalTitle').textContent=project.title; $('#modalImg').src=project.galleryData[idx].src; $('#modalThumbs').innerHTML=project.galleryData.map((g,i)=>`<div class="modal-thumb ${i===idx?'active':''}" data-i="${i}"><img src="${g.src}" alt="${project.title} ${i+1}"></div>`).join(''); $$('#modalThumbs .modal-thumb').forEach(t=>t.addEventListener('click',()=>{modalState.idx=+t.dataset.i;renderModal()})); const multi=project.galleryData.length>1; $('#modalPrev').style.display=multi?'block':'none'; $('#modalNext').style.display=multi?'block':'none'; }
+$('#modalClose').addEventListener('click',closeModal); $('#modal').addEventListener('click',e=>{if(e.target.id==='modal') closeModal()}); $('#modalPrev').addEventListener('click',()=>{const l=modalState.project.galleryData.length;modalState.idx=(modalState.idx-1+l)%l;renderModal()}); $('#modalNext').addEventListener('click',()=>{const l=modalState.project.galleryData.length;modalState.idx=(modalState.idx+1)%l;renderModal()}); document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('open')) return; if(e.key==='Escape') closeModal(); if(e.key==='ArrowLeft') $('#modalPrev').click(); if(e.key==='ArrowRight') $('#modalNext').click();});
+
+</script>
+</body>
+</html>
